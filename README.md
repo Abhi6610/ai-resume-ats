@@ -72,7 +72,7 @@ You need:
 - A **Groq** API key from [console.groq.com](https://console.groq.com).
 - (Optional) Google OAuth set up in the Supabase dashboard if you want Google sign-in.
 
-The Streamlit frontend also reads Supabase config from `frontend/.streamlit/secrets.toml`. Copy `secrets.toml.example` to `secrets.toml` and fill it in.
+The Streamlit frontend also reads Supabase config from `.streamlit/secrets.toml`. Use `.streamlit/secrets.toml.example` as a template and fill it in.
 
 ### 4. Run the backend
 
@@ -98,5 +98,17 @@ The app opens at `http://localhost:8501`.
 
 - **Never commit `.env` or `secrets.toml`** — they hold API keys. Both are in `.gitignore`; check before you push.
 - The first run downloads the Sentence Transformer model (~80 MB). It's cached afterwards.
-- If you don't have a Groq key yet, the scoring still works — only the LLM suggestions section will be empty.
+- Resume and job-description parsing currently calls Groq, so `GROQ_API_KEY` is required for analysis. The key can be omitted to open the UI, but scoring will fail until it is configured.
 - `jupyter notebooks/` and `ml model/` are for experimentation and aren't required to run the app.
+
+## Free online deployment (best effort)
+
+This repository has a Streamlit frontend and a FastAPI backend. For a no-cost personal demo, the frontend can start FastAPI in the same Streamlit Community Cloud container. The free container has limited resources; model loading may exceed its memory limit, and the app can sleep when unused. This is suitable for trying the app, not a reliability guarantee.
+
+1. Fork this repository to your GitHub account, then push these deployment changes to your fork.
+2. Create a Supabase Free project, set its Auth site URL to the eventual Streamlit app URL, and run [`supabase/schema.sql`](supabase/schema.sql) in its SQL editor. Supabase Free projects may pause after a week with low activity.
+3. Create a Groq API key. The parser uses Groq to extract resume details; its free plan is rate limited.
+4. In Streamlit Community Cloud, create an app from your fork and set the entrypoint to `frontend/streamlit_app.py`.
+5. In the app's Advanced settings, add the values from `.streamlit/secrets.toml.example`. Do not commit real secrets or paste them into chat. Leave out the optional `[backend]` section so the app starts FastAPI in the same container.
+
+The app processes uploaded resumes on the hosted server. If Groq is configured, resume and job-description text is sent to Groq for parsing. Supabase stores analysis history.

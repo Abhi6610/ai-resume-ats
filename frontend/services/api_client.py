@@ -1,4 +1,5 @@
 from typing import Any, Dict, List
+import os
 
 import requests
 import streamlit as st
@@ -8,8 +9,11 @@ DEFAULT_BACKEND_URL = "http://localhost:8000"
 
 
 def _backend_url() -> str:
+    configured_url = os.getenv("BACKEND_URL")
+    if configured_url:
+        return configured_url.rstrip("/")
     try:
-        return st.secrets["backend"]["url"]
+        return st.secrets["backend"]["url"].rstrip("/")
     except (KeyError, FileNotFoundError):
         return DEFAULT_BACKEND_URL
 

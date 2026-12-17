@@ -14,6 +14,15 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# For a one-service deployment (for example Streamlit Community Cloud), start
+# the API locally unless a remote backend URL has been configured.
+from frontend.services.local_backend import start_local_backend
+
+with st.spinner("Starting the resume analysis engine…"):
+    backend_startup_error = start_local_backend()
+if backend_startup_error:
+    st.warning(backend_startup_error)
+
 # Auth state. Populated by Supabase sign-in / sign-up / OAuth.
 # All four are None when signed out, all four are set when signed in.
 for key, default in [
