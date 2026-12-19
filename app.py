@@ -243,10 +243,14 @@ def show_results(result: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Local ATS Resume Checker", page_icon="📄", layout="wide")
-    st.title("📄 Local ATS Resume Checker")
+    st.set_page_config(page_title="Resume ATS Checker", page_icon="📄", layout="wide")
+    st.title("📄 Resume ATS Checker")
     st.write("Compare a resume with a job description and get practical, rule-based feedback.")
-    st.info("Your files are processed in this app session only. Nothing is uploaded, saved, or exported.")
+    st.info(
+        "Files are sent to the server running this app and processed in memory for your session. "
+        "When hosted on Streamlit Community Cloud, that server is remote. This app does not save "
+        "or export your files; avoid uploading documents you do not want sent to the host."
+    )
 
     generation = st.session_state.setdefault("input_generation", 0)
     if st.button("Clear current data"):
