@@ -6,7 +6,6 @@ frontend/.streamlit/secrets.toml
 __pycache__/
 .venv/
 
-
 # Datasets
 *.csv
 
